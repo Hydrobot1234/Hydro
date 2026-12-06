@@ -1,0 +1,23 @@
+# Arduino / ESP32 build output
+build/
+*.bin
+*.elf
+*.hex
+*.map
+*.d
+*.o
+*.a
+
+# Arduino CLI / IDE local settings
+*.log
+.vscode/
+.idea/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Local preview environment
+venv/
+__pycache__/
+*.pyc
