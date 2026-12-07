@@ -63,10 +63,16 @@ Adafruit SSD1306 **2.5.18**.
 2. Install these libraries from **Library Manager**:
    - Adafruit GFX Library
    - Adafruit SSD1306
-3. Clone or download this repository. **Keep the folder named `HYDRO`**: the
-   Arduino IDE requires the sketch folder to match `HYDRO.ino`.
-4. Open `HYDRO.ino`, select your ESP32 board (for example **ESP32 Dev Module**)
-   and port, then click **Upload**.
+3. Clone or download this repository. The sketch lives in the `HYDRO/` folder,
+   which is already named to match `HYDRO.ino`, so GitHub ZIP downloads work
+   as-is (even though the ZIP is called `HYDRO-main`).
+4. Open `HYDRO/HYDRO.ino`, select your ESP32 board (for example **ESP32 Dev
+   Module**) and port, then click **Upload**.
+
+> Arduino requires the folder containing a sketch to have the same name as the
+> `.ino` file. GitHub adds a `-main` suffix to ZIP downloads, so the sketch is
+> kept inside its own `HYDRO/` folder. That way the name always matches, with
+> no renaming needed.
 
 The display address is detected at startup (0x3C, then 0x3D). The sketch uses
 the ESP32 core's `Preferences` library to remember the mute setting across
@@ -74,15 +80,15 @@ resets.
 
 ### Arduino CLI
 
-Run these commands from inside the `HYDRO` folder:
+Run these commands from the repository root:
 
 ```bash
 arduino-cli core install esp32:esp32 \
   --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli lib install "Adafruit GFX Library" "Adafruit SSD1306"
 
-# Compile and upload (replace COM3 with your port).
-arduino-cli compile --fqbn esp32:esp32:esp32 --upload -p COM3 .
+# Compile and upload the HYDRO/ sketch folder (replace COM3 with your port).
+arduino-cli compile --fqbn esp32:esp32:esp32 --upload -p COM3 HYDRO
 ```
 
 On Windows, add the Arduino CLI location to your `PATH` or call the executable
@@ -150,26 +156,26 @@ loop.
 
 | Path                            | Responsibility                                      |
 | ------------------------------- | --------------------------------------------------- |
-| `HYDRO.ino`                     | `setup()` / `loop()`, display and I2C wiring        |
-| `Config.h`                      | Pins, timings, eye geometry, feature switches       |
-| `Animation.h`                   | Easing, smoothing, blink envelope, RNG helpers      |
-| `Melody.*`                      | Note data and the non-blocking buzzer player        |
-| `Button.*`                      | Debounced tap / long-press input                    |
-| `Face.*`                        | Expression presets, morphing, and all drawing       |
-| `Companion.*`                   | Behaviour state machine, sound, persistence, serial |
+| `HYDRO/HYDRO.ino`               | `setup()` / `loop()`, display and I2C wiring        |
+| `HYDRO/Config.h`                | Pins, timings, eye geometry, feature switches       |
+| `HYDRO/Animation.h`             | Easing, smoothing, blink envelope, RNG helpers      |
+| `HYDRO/Melody.*`                | Note data and the non-blocking buzzer player        |
+| `HYDRO/Button.*`                | Debounced tap / long-press input                    |
+| `HYDRO/Face.*`                  | Expression presets, morphing, and all drawing       |
+| `HYDRO/Companion.*`             | Behaviour state machine, sound, persistence, serial |
 | `docs/preview.png`              | Expression preview used in this README              |
 | `.github/workflows/compile.yml` | GitHub Actions build for every push                 |
 
 ## Customising
 
-- **Pins, timings, geometry**: edit `Config.h`. Eye size, gap, and corner radius
-  are all there, along with the frame rate and sleep timeout.
-- **Expressions**: edit `Face::styleFor()` in `Face.cpp`. The numbers are plain
-  pixels and fractions; for example, `topLid = 0.5` closes the top half of an
-  eye, and `bend` controls the curve of a closed eye.
-- **Melodies**: edit the `Note` arrays in `Melody.cpp`. Pitches are named at the
-  top of the file (`C5`, `E6`, ...), and a frequency of `0` is a rest.
-- **Bubbles**: adjust `kBubbles` at the top of `Face.cpp`.
+- **Pins, timings, geometry**: edit `HYDRO/Config.h`. Eye size, gap, and corner
+  radius are all there, along with the frame rate and sleep timeout.
+- **Expressions**: edit `Face::styleFor()` in `HYDRO/Face.cpp`. The numbers are
+  plain pixels and fractions; for example, `topLid = 0.5` closes the top half
+  of an eye, and `bend` controls the curve of a closed eye.
+- **Melodies**: edit the `Note` arrays in `HYDRO/Melody.cpp`. Pitches are named
+  at the top of the file (`C5`, `E6`, ...), and a frequency of `0` is a rest.
+- **Bubbles**: adjust `kBubbles` at the top of `HYDRO/Face.cpp`.
 - **Serial commands**: set `cfg::kEnableSerialCommands` to `false` for a
   smaller production build.
 
@@ -185,14 +191,21 @@ loop.
   upload starts, or reduce the upload speed to 115200 baud. If your board has a
   dedicated **BOOT** button, hold it, tap **EN**, release **EN**, then release
   **BOOT**.
-- **Arduino IDE complains about the folder name**: rename the cloned folder to
-  `HYDRO`, or clone with `git clone <repository-url> HYDRO`.
+- **"Sketch file is not in a folder named HYDRO" or "missing main file"**:
+  open `HYDRO/HYDRO.ino` from inside the repository. Do not open the `.ino`
+  directly from a ZIP, and do not move it away from its `HYDRO/` folder.
+- **Arduino IDE complains about the folder name**: make sure you opened
+  `HYDRO/HYDRO.ino`, not a copy of just the `.ino` file.
 
 ## Contributing
 
 Issues and pull requests are welcome. Please keep the sketch compiling with
 `--warnings all`, preserve the existing 2-space style, and mention which board
 you tested on. The GitHub Actions workflow compiles the project on every push.
+
+```bash
+arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all HYDRO
+```
 
 ## License
 
