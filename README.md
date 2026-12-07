@@ -4,214 +4,228 @@
 [![Platform: ESP32](https://img.shields.io/badge/platform-ESP32-green.svg)](#hardware)
 [![Framework: Arduino](https://img.shields.io/badge/framework-Arduino-teal.svg)](https://www.arduino.cc/)
 
-![HYDRO expression preview](docs/preview.png)
+**Español** · [English](README.en.md)
 
-*Preview of the expression presets, rendered from the same eye geometry the
-sketch uses.*
+![Vista previa de las expresiones de HYDRO](docs/preview.png)
 
-HYDRO is a tiny EMO-inspired animated companion for the ESP32 and a 128x64
-SSD1306 OLED. Its face is deliberately minimal: two large, pupil-less eyes,
-with water bubbles drifting up the edges of the screen. It blinks, winks,
-glances around, changes expression, chirps through a passive buzzer, shows
-heart eyes when petted, and naps after a while without attention.
+*Vista previa de los estados de expresión, generada con la misma geometría de
+ojos que usa el sketch.*
 
-The SSD1306 is monochrome, so the eyes render white rather than EMO's cyan.
+HYDRO es un pequeño compañero animado inspirado en EMO para el ESP32 y una
+pantalla OLED SSD1306 de 128x64. Su cara es deliberadamente minimalista: dos
+ojos grandes sin pupilas, con burbujas de agua subiendo por los bordes de la
+pantalla. Parpadea, guiña un ojo, mira alrededor, cambia de expresión, emite
+pequeños sonidos con un buzzer pasivo, muestra ojos de corazón cuando lo
+acarician y se echa una siesta después de un rato sin atención.
 
-> Inspired by EMO from Living.AI. This is an independent hobby project, not
-> affiliated with Living.AI.
+El SSD1306 es monocromo, así que los ojos se dibujan en blanco en lugar del cian
+de EMO.
 
-## Features
+> Inspirado por EMO de Living.AI. Este es un proyecto independiente de hobby,
+> no está afiliado a Living.AI.
 
-- Five idle moods — **Chill**, **Happy**, **Curious**, **Sleepy** and
-  **Excited** — blended with smooth per-field interpolation.
-- Blinks, winks, double blinks, gaze shifts, tilt, bob and sparkles.
-- Heart eyes, floating hearts and a happy shiver when petted.
-- Animated, non-blocking boot sequence: the eyes open from a line, blink, then
-  show the wordmark.
-- Non-blocking melodies on a passive buzzer, with the mute setting persisted
-  in flash.
-- Two-stage sleep: dozing eyes, then closed eyes and floating `z`s, with the
-  panel dimmed after 20 seconds.
-- Water bubbles drifting up both edges of the screen.
-- Debounced tap / long-press button input.
-- Serial console to trigger every behaviour without touching the hardware.
-- No blocking delays in the animation, audio or input paths.
+## Características
+
+- Cinco estados de ánimo —**Chill**, **Happy**, **Curious**, **Sleepy** y
+  **Excited**— mezclados con interpolación suave campo a campo.
+- Parpadeos, guiños, dobles parpadeos, cambios de mirada, inclinación, balanceo
+  y destellos.
+- Ojos de corazón, corazones flotantes y un escalofrío alegre al acariciarlo.
+- Secuencia de arranque animada y no bloqueante: los ojos se abren desde una
+  línea, parpadean y muestran el logo.
+- Melodías no bloqueantes en un buzzer pasivo, con el estado de silencio
+  guardado en flash.
+- Sueño en dos fases: ojos adormilados, luego cerrados y `z`s flotantes, con la
+  pantalla atenuada a los 20 segundos.
+- Burbujas de agua subiendo por ambos bordes de la pantalla.
+- Entrada de botón con antirrebote para pulsación corta y larga.
+- Consola serie para probar cada comportamiento sin tocar el hardware.
+- Sin esperas bloqueantes en la animación, el audio ni la entrada.
 
 ## Hardware
 
-| Part             | ESP32 pin | Notes                                      |
-| ---------------- | --------- | ------------------------------------------ |
-| OLED SDA         | GPIO 21   | I2C data                                   |
-| OLED SCL         | GPIO 22   | I2C clock                                  |
-| OLED VCC / GND   | 3V3 / GND | Power the display from 3.3 V               |
-| Buzzer +         | GPIO 25   | Passive buzzer; other leg to GND           |
-| Button           | GPIO 0    | To GND; the internal pull-up is enabled    |
+| Pieza           | Pin del ESP32 | Notas                                       |
+| --------------- | ------------- | ------------------------------------------- |
+| OLED SDA        | GPIO 21       | Datos I2C                                   |
+| OLED SCL        | GPIO 22       | Reloj I2C                                   |
+| OLED VCC / GND  | 3V3 / GND     | Alimenta la pantalla a 3.3 V                |
+| Buzzer +        | GPIO 25       | Buzzer pasivo; la otra pata a GND           |
+| Botón           | GPIO 0        | A GND; se activa la resistencia pull-up     |
 
-Use a **passive** buzzer (the sketch drives it with a square wave). All grounds
-must be common. GPIO 0 is also the ESP32 boot-mode strapping pin, so avoid
-holding the button while resetting or flashing the board.
+Usa un buzzer **pasivo** (el sketch lo excita con una onda cuadrada). Todas las
+tierras deben ser comunes. GPIO 0 también es el pin de configuración del modo de
+arranque del ESP32, así que evita mantener pulsado el botón mientras reinicias o
+flasheas la placa.
 
-## Getting started
+## Puesta en marcha
 
-Tested with ESP32 Arduino core **3.3.12**, Adafruit GFX Library **2.0.0** and
-Adafruit SSD1306 **2.5.18**.
+Probado con el core de ESP32 para Arduino **3.3.12**, Adafruit GFX Library
+**2.0.0** y Adafruit SSD1306 **2.5.18**.
 
 ### Arduino IDE
 
-1. Install the [ESP32 board package](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
-   in the Arduino IDE.
-2. Install these libraries from **Library Manager**:
+1. Instala el [paquete de placas ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
+   en el Arduino IDE.
+2. Instala estas librerías desde el **Administrador de librerías**:
    - Adafruit GFX Library
    - Adafruit SSD1306
-3. Clone or download this repository. The sketch lives in the `HYDRO/` folder,
-   which is already named to match `HYDRO.ino`, so GitHub ZIP downloads work
-   as-is (even though the ZIP is called `HYDRO-main`).
-4. Open `HYDRO/HYDRO.ino`, select your ESP32 board (for example **ESP32 Dev
-   Module**) and port, then click **Upload**.
+3. Clona o descarga este repositorio. El sketch vive en la carpeta `HYDRO/`, que
+   ya tiene el nombre correcto para `HYDRO.ino`, así que el ZIP de GitHub
+   funciona tal cual (aunque se llame `HYDRO-main` o similar).
+4. Abre `HYDRO/HYDRO.ino`, selecciona tu placa ESP32 (por ejemplo **ESP32 Dev
+   Module**) y el puerto, y pulsa **Upload**.
 
-> Arduino requires the folder containing a sketch to have the same name as the
-> `.ino` file. GitHub adds a `-main` suffix to ZIP downloads, so the sketch is
-> kept inside its own `HYDRO/` folder. That way the name always matches, with
-> no renaming needed.
+> Arduino exige que la carpeta que contiene un sketch tenga el mismo nombre que
+> el archivo `.ino`. GitHub añade el sufijo `-main` a los ZIP descargados, por
+> eso el sketch está dentro de su propia carpeta `HYDRO/`. Así el nombre siempre
+> coincide y no hay que renombrar nada.
 
-The display address is detected at startup (0x3C, then 0x3D). The sketch uses
-the ESP32 core's `Preferences` library to remember the mute setting across
-resets.
+La dirección de la pantalla se detecta al arrancar (0x3C y luego 0x3D). El
+sketch usa la librería `Preferences` del core de ESP32 para recordar el estado
+de silencio entre reinicios.
 
 ### Arduino CLI
 
-Run these commands from the repository root:
+Ejecuta estos comandos desde la raíz del repositorio:
 
 ```bash
 arduino-cli core install esp32:esp32 \
   --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 arduino-cli lib install "Adafruit GFX Library" "Adafruit SSD1306"
 
-# Compile and upload the HYDRO/ sketch folder (replace COM3 with your port).
+# Compila y sube la carpeta del sketch HYDRO/ (cambia COM3 por tu puerto).
 arduino-cli compile --fqbn esp32:esp32:esp32 --upload -p COM3 HYDRO
 ```
 
-On Windows, add the Arduino CLI location to your `PATH` or call the executable
-by its full path.
+En Windows, añade la ubicación de Arduino CLI al `PATH` o llama al ejecutable
+con su ruta completa.
 
-### After flashing
+### Después de flashear
 
-Open the **Serial Monitor at 115200 baud**. You should see:
+Abre el **Monitor Serie a 115200 baudios**. Deberías ver:
 
 ```
 HYDRO ready. Type ? for commands.
 ```
 
-Type `?` to print the current state, or use any of the commands below.
+Escribe `?` para ver el estado actual o usa cualquiera de los comandos de abajo.
 
-## Controls
+## Controles
 
-- **Tap**: pet HYDRO (wakes it if it is asleep).
-- **Hold for about 0.9 s**: mute or unmute the buzzer.
+- **Pulsación corta**: acariciar a HYDRO (lo despierta si está dormido).
+- **Mantener unos 0.9 s**: silenciar o activar el sonido del buzzer.
 
-### Serial commands
+### Comandos serie
 
-Open the Serial Monitor at **115200 baud** and send a single character:
+Abre el Monitor Serie a **115200 baudios** y envía un solo carácter:
 
-| Key | Action             |
-| --- | ------------------ |
-| `p` | Pet                |
-| `b` | Blink              |
-| `w` | Wink               |
-| `m` | Cycle mood         |
-| `s` | Sleep / wake       |
-| `v` | Mute / unmute      |
-| `?` | Print status       |
+| Tecla | Acción                  |
+| ----- | ----------------------- |
+| `p`   | Acariciar               |
+| `b`   | Parpadear               |
+| `w`   | Guiñar un ojo           |
+| `m`   | Cambiar de estado       |
+| `s`   | Dormir / despertar      |
+| `v`   | Silenciar / activar     |
+| `?`   | Mostrar estado          |
 
-## Behaviour
+## Comportamiento
 
-- Two big, pupil-less rounded eyes that morph smoothly between expressions.
-- **Chill**: neutral capsules with tiny gaze shifts.
-- **Happy**: thick, closed smile arches.
-- **Curious**: one small, slightly lidded eye and one wide eye, with a tilt.
-- **Sleepy**: half-lidded eyes, a downward gaze, and a floating `z`.
-- **Excited**: wider eyes, a fast bob, and twinkling sparkles.
-- **Petted**: heart eyes, floating hearts, and a happy shiver.
-- **Asleep**: relaxed closed eyes, slow floating `z`s, dimmed display.
-- Occasional winks, double blinks, and quick saccades.
-- Water bubbles drift up both edges of the screen and slow down while asleep.
-- Four minutes without interaction puts HYDRO to sleep.
-- A small mute icon stays visible while sound is off.
+- Dos ojos grandes, redondeados y sin pupilas que se transforman suavemente
+  entre expresiones.
+- **Chill**: cápsulas neutras con pequeños cambios de mirada.
+- **Happy**: arcos gruesos y cerrados, como una sonrisa.
+- **Curious**: un ojo pequeño y algo entornado y otro grande, con inclinación.
+- **Sleepy**: ojos medio cerrados, mirada hacia abajo y una `z` flotante.
+- **Excited**: ojos más grandes, balanceo rápido y destellos.
+- **Acariciado**: ojos de corazón, corazones flotantes y un escalofrío alegre.
+- **Dormido**: ojos cerrados y relajados, `z`s flotantes lentas y pantalla
+  atenuada.
+- Guiños, dobles parpadeos y sacudidas rápidas de mirada ocasionales.
+- Las burbujas de agua suben por ambos bordes y se ralentizan mientras duerme.
+- Cuatro minutos sin interacción hacen que HYDRO se duerma.
+- Un pequeño icono de silencio permanece visible cuando el sonido está apagado.
 
-## How it works
+## Cómo funciona
 
-The face is a small animation system rather than a set of fixed drawings. Each
-expression is an `EyeStyle` (width, height, corner radius, top/bottom lids,
-slant, closed-eye bend, offsets). Changing mood only changes the target style;
-`Face::update()` interpolates every field, so transitions are smooth even
-between very different shapes. Blinks and winks are layered on top as extra
-lid closure, which is why they work in every mood.
+La cara es un pequeño sistema de animación, no un conjunto de dibujos fijos.
+Cada expresión es un `EyeStyle` (ancho, alto, radio de esquina, párpados
+superior e inferior, inclinación, curvatura de ojo cerrado, desplazamientos).
+Cambiar de estado solo cambia el estilo objetivo; `Face::update()` interpola
+todos los campos, así que las transiciones son suaves incluso entre formas muy
+distintas. Los parpadeos y guiños se superponen como cierre extra de los
+párpados, por eso funcionan en todos los estados.
 
-The behaviour layer is a state machine (`Boot` → `Awake` → `Dozing` →
-`Asleep`). Interaction timestamps, mood timers and melody playback are all
-driven from `millis()` with wrap-safe comparisons, so nothing blocks the frame
-loop.
+La capa de comportamiento es una máquina de estados (`Boot` → `Awake` →
+`Dozing` → `Asleep`). Las marcas de tiempo de interacción, los temporizadores de
+estado y la reproducción de melodías se controlan con `millis()` y
+comparaciones seguras frente al desbordamiento, así que nada bloquea el bucle de
+render.
 
-## Repository layout
+## Estructura del repositorio
 
-| Path                            | Responsibility                                      |
-| ------------------------------- | --------------------------------------------------- |
-| `HYDRO/HYDRO.ino`               | `setup()` / `loop()`, display and I2C wiring        |
-| `HYDRO/Config.h`                | Pins, timings, eye geometry, feature switches       |
-| `HYDRO/Animation.h`             | Easing, smoothing, blink envelope, RNG helpers      |
-| `HYDRO/Melody.*`                | Note data and the non-blocking buzzer player        |
-| `HYDRO/Button.*`                | Debounced tap / long-press input                    |
-| `HYDRO/Face.*`                  | Expression presets, morphing, and all drawing       |
-| `HYDRO/Companion.*`             | Behaviour state machine, sound, persistence, serial |
-| `docs/preview.png`              | Expression preview used in this README              |
-| `.github/workflows/compile.yml` | GitHub Actions build for every push                 |
+| Ruta                            | Responsabilidad                                      |
+| ------------------------------- | ---------------------------------------------------- |
+| `HYDRO/HYDRO.ino`               | `setup()` / `loop()`, pantalla y cableado I2C        |
+| `HYDRO/Config.h`                | Pines, tiempos, geometría de ojos, opciones          |
+| `HYDRO/Animation.h`             | Easing, suavizado, parpadeo y números aleatorios     |
+| `HYDRO/Melody.*`                | Notas y reproductor no bloqueante del buzzer         |
+| `HYDRO/Button.*`                | Entrada con antirrebote para pulsación corta/larga   |
+| `HYDRO/Face.*`                  | Presets de expresión, transformación y dibujo        |
+| `HYDRO/Companion.*`             | Máquina de estados, sonido, persistencia y serie     |
+| `docs/preview.png`              | Vista previa usada en este README                    |
+| `.github/workflows/compile.yml` | Compilación automática en cada push                  |
+| `README.en.md`                  | Documentación en inglés                              |
 
-## Customising
+## Personalización
 
-- **Pins, timings, geometry**: edit `HYDRO/Config.h`. Eye size, gap, and corner
-  radius are all there, along with the frame rate and sleep timeout.
-- **Expressions**: edit `Face::styleFor()` in `HYDRO/Face.cpp`. The numbers are
-  plain pixels and fractions; for example, `topLid = 0.5` closes the top half
-  of an eye, and `bend` controls the curve of a closed eye.
-- **Melodies**: edit the `Note` arrays in `HYDRO/Melody.cpp`. Pitches are named
-  at the top of the file (`C5`, `E6`, ...), and a frequency of `0` is a rest.
-- **Bubbles**: adjust `kBubbles` at the top of `HYDRO/Face.cpp`.
-- **Serial commands**: set `cfg::kEnableSerialCommands` to `false` for a
-  smaller production build.
+- **Pines, tiempos, geometría**: edita `HYDRO/Config.h`. El tamaño de los ojos,
+  la separación y el radio de las esquinas están ahí, junto con los FPS y el
+  tiempo de sueño.
+- **Expresiones**: edita `Face::styleFor()` en `HYDRO/Face.cpp`. Los números son
+  píxeles y fracciones; por ejemplo, `topLid = 0.5` cierra la mitad superior de
+  un ojo y `bend` controla la curva de un ojo cerrado.
+- **Melodías**: edita los arrays de `Note` en `HYDRO/Melody.cpp`. Las notas están
+  nombradas al principio del archivo (`C5`, `E6`, ...), y una frecuencia de `0`
+  es un silencio.
+- **Burbujas**: ajusta `kBubbles` al principio de `HYDRO/Face.cpp`.
+- **Comandos serie**: pon `cfg::kEnableSerialCommands` a `false` para una
+  compilación de producción más pequeña.
 
-## Troubleshooting
+## Solución de problemas
 
-- **Blank display**: check SDA/SCL, 3.3 V power, and the address (0x3C or
-  0x3D). HYDRO beeps once per second if it cannot find the panel.
-- **No sound**: the buzzer must be passive, not active. Long-press the button
-  to make sure HYDRO is not muted; the mute setting is remembered.
-- **Button does nothing**: GPIO 0 is the boot strapping pin. Do not hold the
-  button while resetting or uploading.
-- **Upload fails with "Failed to connect"**: hold the GPIO 0 button while the
-  upload starts, or reduce the upload speed to 115200 baud. If your board has a
-  dedicated **BOOT** button, hold it, tap **EN**, release **EN**, then release
-  **BOOT**.
-- **"Sketch file is not in a folder named HYDRO" or "missing main file"**:
-  open `HYDRO/HYDRO.ino` from inside the repository. Do not open the `.ino`
-  directly from a ZIP, and do not move it away from its `HYDRO/` folder.
-- **Arduino IDE complains about the folder name**: make sure you opened
-  `HYDRO/HYDRO.ino`, not a copy of just the `.ino` file.
+- **Pantalla en blanco**: revisa SDA/SCL, la alimentación a 3.3 V y la dirección
+  (0x3C o 0x3D). HYDRO pita una vez por segundo si no encuentra el panel.
+- **No hay sonido**: el buzzer debe ser pasivo, no activo. Mantén pulsado el
+  botón para comprobar que HYDRO no está silenciado; el ajuste se recuerda.
+- **El botón no hace nada**: GPIO 0 es el pin de arranque. No mantengas el botón
+  pulsado mientras reinicias o subes el sketch.
+- **La subida falla con "Failed to connect"**: mantén pulsado el botón de GPIO 0
+  cuando empiece la subida, o baja la velocidad a 115200 baudios. Si tu placa
+  tiene un botón **BOOT** dedicado, mantenlo pulsado, pulsa **EN**, suelta
+  **EN** y luego suelta **BOOT**.
+- **"Sketch file is not in a folder named HYDRO" o "missing main file"**: abre
+  `HYDRO/HYDRO.ino` desde dentro del repositorio. No abras el `.ino` directamente
+  desde un ZIP ni lo muevas fuera de su carpeta `HYDRO/`.
+- **El Arduino IDE se queja del nombre de la carpeta**: asegúrate de abrir
+  `HYDRO/HYDRO.ino`, no una copia del `.ino` suelto.
 
-## Contributing
+## Contribuir
 
-Issues and pull requests are welcome. Please keep the sketch compiling with
-`--warnings all`, preserve the existing 2-space style, and mention which board
-you tested on. The GitHub Actions workflow compiles the project on every push.
+Las issues y pull requests son bienvenidas. Mantén el sketch compilando con
+`--warnings all`, respeta el estilo de 2 espacios y menciona en qué placa lo
+probaste. El workflow de GitHub Actions compila el proyecto en cada push.
 
 ```bash
 arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all HYDRO
 ```
 
-## License
+## Licencia
 
-Released under the MIT License. See [LICENSE](LICENSE).
+Publicado bajo la licencia MIT. Consulta [LICENSE](LICENSE).
 
-## Acknowledgements
+## Agradecimientos
 
-- [EMO](https://living.ai/) by Living.AI for the minimal-face inspiration.
-- Adafruit for the GFX and SSD1306 libraries.
+- [EMO](https://living.ai/) de Living.AI por la inspiración de la cara
+  minimalista.
+- Adafruit por las librerías GFX y SSD1306.
